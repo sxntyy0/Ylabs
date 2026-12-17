@@ -2,12 +2,13 @@ export type Lang = 'es' | 'en';
 
 export const YLABS_CONTACT = {
   brand: 'Ylabs',
-  founder: 'Santiago Yemes',
+  collectiveEs: 'Estudiantes de Ing. Informática UNEG',
+  collectiveEn: 'Computer Engineering Students · UNEG',
   email: 'sntiyms33@gmail.com',
   phoneRaw: '584147721323',
   phoneDisplay: '0414-7721323',
-  locationEs: 'Puerto Ordaz, Venezuela',
-  locationEn: 'Puerto Ordaz, Venezuela · Remote Worldwide',
+  locationEs: 'Puerto Ordaz, Estado Bolívar · UNEG',
+  locationEn: 'Puerto Ordaz, Venezuela · UNEG · Remote Worldwide',
   rospiLiveUrl: 'https://rospideli.pages.dev/',
 };
 
@@ -18,6 +19,8 @@ export interface EngineeringDecision {
 
 export interface ProjectCaseStudy {
   id: string;
+  indexLabel: string;
+  dividerTag: string;
   tag: string;
   title: string;
   urlBar: string;
@@ -31,11 +34,12 @@ export interface ProjectCaseStudy {
   decisions: EngineeringDecision[];
 }
 
-export interface StackCategory {
+export interface TechMarqueeItem {
   id: string;
-  title: string;
-  primary: string[];
-  secondary: string[];
+  name: string;
+  group: string;
+  accent: 'blue' | 'cyan' | 'emerald' | 'amber';
+  icon: 'code' | 'layers' | 'cpu' | 'database' | 'globe' | 'zap' | 'terminal' | 'sparkles';
 }
 
 export interface YlabsCopy {
@@ -46,17 +50,27 @@ export interface YlabsCopy {
     availability: string;
   };
   hero: {
-    headline: string;
+    headlineStart: string;
+    headlineAccent: string;
     role: string;
     pitch: string;
     emailCta: string;
     whatsappCta: string;
     scrollCta: string;
+    metrics: Array<{ value: string; label: string }>;
+    stageNodes: {
+      top: string;
+      right: string;
+      bottom: string;
+      left: string;
+      status: string;
+    };
   };
   stackSection: {
     title: string;
     subtitle: string;
-    categories: StackCategory[];
+    badgeCount: string;
+    rows: [TechMarqueeItem[], TechMarqueeItem[], TechMarqueeItem[]];
   };
   projectsSection: {
     title: string;
@@ -72,6 +86,7 @@ export interface YlabsCopy {
     copied: string;
   };
   footer: {
+    leftNote: string;
     rightNote: string;
   };
 }
@@ -80,57 +95,79 @@ export const YLABS_CONTENT: Record<Lang, YlabsCopy> = {
   es: {
     nav: {
       projects: 'Proyectos',
-      stack: 'Stack',
+      stack: 'Tecnologías',
       contact: 'Contacto',
-      availability: 'Disponible para proyectos',
+      availability: 'Disponibles para proyectos',
     },
     hero: {
-      headline: 'Desarrollo web y sistemas a medida.',
-      role: 'Ylabs · Santiago Yemes — Puerto Ordaz, Venezuela',
+      headlineStart: 'Desarrollo web y ',
+      headlineAccent: 'sistemas con movimiento.',
+      role: 'Ylabs · Estudiantes de Ing. Informática UNEG — Puerto Ordaz',
       pitch:
-        'Diseño y programo sitios web rápidos, sistemas clínicos offline/online, CRMs en la nube y herramientas de ingeniería enfocadas en resolver operación real sin plantillas genéricas.',
+        'Diseñamos y programamos sitios web dinámicos, sistemas clínicos offline/online, CRMs en la nube y herramientas de robótica pensadas para resolver operación real sin plantillas genéricas.',
       emailCta: 'Escribir por correo',
       whatsappCta: 'WhatsApp 0414-7721323',
-      scrollCta: 'Explorar proyectos',
+      scrollCta: 'Ver proyectos',
+      metrics: [
+        { value: '04', label: 'Sistemas reales' },
+        { value: '60fps', label: 'Motion fluido' },
+        { value: '24/7', label: 'Local + Online' },
+      ],
+      stageNodes: {
+        top: 'Web & Motion',
+        right: 'Local + Nube',
+        bottom: 'Robótica PID',
+        left: 'CRM & Datos',
+        status: 'UNEG · Ingeniería Activa',
+      },
     },
     stackSection: {
-      title: 'Con qué trabajo',
+      title: 'Con qué trabajamos',
       subtitle:
-        'Herramientas enfocadas en velocidad de carga, mantenimiento limpio y funcionamiento confiable tanto en la nube como en entornos locales.',
-      categories: [
-        {
-          id: 'frontend',
-          title: 'Web & Frontend',
-          primary: ['React', 'TypeScript', 'Tailwind CSS', 'Vite'],
-          secondary: ['HTML5 / CSS3', 'Astro', 'Animaciones Web', 'Responsive Mobile'],
-        },
-        {
-          id: 'systems',
-          title: 'Sistemas & Datos',
-          primary: ['Arquitectura Local + Online', 'Node.js', 'APIs REST'],
-          secondary: ['Facturación Dual USD/Bs', 'CRMs a medida', 'Exportación Excel', 'SQLite / Cloud Sync'],
-        },
-        {
-          id: 'cloud',
-          title: 'Despliegue & Edge',
-          primary: ['Cloudflare Workers', 'Cloudflare Pages', 'GitHub'],
-          secondary: ['Dominios & DNS', 'Optimización WebP', 'SEO Técnico'],
-        },
-        {
-          id: 'engineering',
-          title: 'Ingeniería & Robótica',
-          primary: ['Arduino / C++', 'Control PID', 'JavaScript'],
-          secondary: ['Simulación de Sensores', 'Cálculo de Rutas', 'Automatización'],
-        },
+        'Un ecosistema técnico elegido para construir webs rápidas con animaciones fluidas, software clínico híbrido y sistemas de control confiables.',
+      badgeCount: '24 tecnologías y disciplinas',
+      rows: [
+        [
+          { id: 'react', name: 'React 19', group: 'Frontend', accent: 'blue', icon: 'code' },
+          { id: 'ts', name: 'TypeScript', group: 'Tipado estricto', accent: 'cyan', icon: 'terminal' },
+          { id: 'tailwind', name: 'Tailwind CSS', group: 'Estilos UI', accent: 'cyan', icon: 'layers' },
+          { id: 'motion', name: 'Motion Graphics Web', group: '60fps GPU', accent: 'blue', icon: 'sparkles' },
+          { id: 'vite', name: 'Vite', group: 'Build rápido', accent: 'amber', icon: 'zap' },
+          { id: 'html5', name: 'HTML5 / CSS3', group: 'Estándar web', accent: 'blue', icon: 'globe' },
+          { id: 'responsive', name: 'Diseño Mobile-First', group: 'Adaptativo', accent: 'emerald', icon: 'layers' },
+          { id: 'micro', name: 'Micro-interacciones', group: 'UX Táctil', accent: 'cyan', icon: 'sparkles' },
+        ],
+        [
+          { id: 'hybrid', name: 'Arquitectura Local + Online', group: 'Sin cortes', accent: 'emerald', icon: 'database' },
+          { id: 'node', name: 'Node.js', group: 'Backend', accent: 'emerald', icon: 'terminal' },
+          { id: 'rest', name: 'APIs REST', group: 'Integraciones', accent: 'blue', icon: 'globe' },
+          { id: 'billing', name: 'Facturación Dual USD / Bs', group: 'Finanzas', accent: 'amber', icon: 'zap' },
+          { id: 'crm', name: 'CRMs a medida', group: 'Ventas', accent: 'blue', icon: 'layers' },
+          { id: 'sqlite', name: 'SQLite & Cloud Sync', group: 'Persistencia', accent: 'cyan', icon: 'database' },
+          { id: 'excel', name: 'Automatización Excel', group: 'Reportes', accent: 'emerald', icon: 'terminal' },
+          { id: 'wa', name: 'Flujos WhatsApp', group: 'Conversión', accent: 'emerald', icon: 'zap' },
+        ],
+        [
+          { id: 'arduino', name: 'Arduino / C++', group: 'Embebidos', accent: 'cyan', icon: 'cpu' },
+          { id: 'pid', name: 'Control PID', group: 'Robótica', accent: 'amber', icon: 'cpu' },
+          { id: 'routes', name: 'Cálculo de Rutas', group: 'Algoritmos', accent: 'blue', icon: 'zap' },
+          { id: 'sensors', name: 'Simulación de Sensores', group: 'Telemetría', accent: 'cyan', icon: 'sparkles' },
+          { id: 'js', name: 'JavaScript ES2025', group: 'Motor lógico', accent: 'amber', icon: 'code' },
+          { id: 'gh', name: 'Git & GitHub Actions', group: 'CI / CD', accent: 'blue', icon: 'terminal' },
+          { id: 'webp', name: 'Optimización WebP', group: 'Rendimiento', accent: 'emerald', icon: 'zap' },
+          { id: 'seo', name: 'SEO Técnico & Velocidad', group: 'Core Web Vitals', accent: 'blue', icon: 'globe' },
+        ],
       ],
     },
     projectsSection: {
-      title: 'Proyectos reales en producción',
+      title: 'Proyectos reales que hemos construido',
       subtitle:
-        'Cuatro sistemas y webs construidos desde necesidades concretas: bioanálisis clínico, marca gastronómica, gestión comercial de leads y simulación robótica.',
+        'Cuatro soluciones diseñadas desde problemas concretos: bioanálisis clínico híbrido, comercio gastronómico animado, CRM comercial y simulación robótica.',
       items: [
         {
           id: 'lislab',
+          indexLabel: '01',
+          dividerTag: 'BIOANÁLISIS & SALUD',
           tag: 'Proyecto Ylabs · Bioanálisis & Salud',
           title: 'LISLAB — Sistema Integral de Laboratorio Clínico',
           urlBar: 'lislab.local · modo híbrido local + online',
@@ -160,6 +197,8 @@ export const YLABS_CONTENT: Record<Lang, YlabsCopy> = {
         },
         {
           id: 'rospi',
+          indexLabel: '02',
+          dividerTag: 'WEB GASTRONÓMICA',
           tag: 'Web Editorial · Comercio & Gastronomía',
           title: 'ROSPI Delicias Ahumadas',
           urlBar: 'rospideli.pages.dev',
@@ -191,6 +230,8 @@ export const YLABS_CONTENT: Record<Lang, YlabsCopy> = {
         },
         {
           id: 'leadflow',
+          indexLabel: '03',
+          dividerTag: 'CRM & VENTAS',
           tag: 'Web App · Ventas & Seguimiento',
           title: 'LeadFlow Coach — CRM de Gestión de Leads',
           urlBar: 'leadflow-crm · nube sincronizada',
@@ -222,6 +263,8 @@ export const YLABS_CONTENT: Record<Lang, YlabsCopy> = {
         },
         {
           id: 'robot-sim',
+          indexLabel: '04',
+          dividerTag: 'ROBÓTICA & PID',
           tag: 'Ingeniería & Robótica · PID',
           title: 'Simulador de Robot Seguidor de Línea (PID & Rutas)',
           urlBar: 'lfr-pid-sim · programación propia',
@@ -231,15 +274,15 @@ export const YLABS_CONTENT: Record<Lang, YlabsCopy> = {
             'Basado en una plataforma abierta ya hecha y extendido con programación propia. La captura muestra un código PID y un prototipo de robot demostrativos para resguardar la configuración real de competición.',
           image: './projects/robot-sim.webp',
           imageAlt: 'Simulador de robot seguidor de línea sobre pista oval con controles de velocidad y cálculo de rutas',
-          stack: ['Arduino / C++', 'Algoritmo PID 6 Sensores', 'JavaScript', 'Cálculo de Rutas'],
+          stack: ['Arduino / C++', 'Algoritmo PID 8 Sensores', 'JavaScript', 'Cálculo de Rutas'],
           decisions: [
             {
               title: 'Extensión sobre base abierta',
-              body: 'Aproveché un simulador base existente y programé encima la lógica personalizada de competición, telemetría y generador propio.',
+              body: 'Aprovechamos un simulador base existente y programamos encima la lógica personalizada de competición, telemetría y generador propio.',
             },
             {
               title: 'Control PID y líneas discontinuas',
-              body: 'Implementación y ajuste fino de constantes Kp, Ki y Kd para 6 sensores con detección de intersecciones y cruce recto de huecos.',
+              body: 'Implementación y ajuste fino de constantes Kp, Ki y Kd para arreglo de sensores con detección de intersecciones y cruce recto de huecos.',
             },
             {
               title: 'Velocidad paso a paso',
@@ -256,70 +299,93 @@ export const YLABS_CONTENT: Record<Lang, YlabsCopy> = {
     closing: {
       title: '¿Tienes una web o sistema en mente?',
       subtitle:
-        'Escríbeme directo con tu idea o negocio y te respondo con una propuesta clara, rápida y hecha a medida.',
+        'Escríbenos con tu idea o negocio y te respondemos con una propuesta clara, rápida y hecha a medida.',
       emailBtn: 'Enviar correo',
       whatsappBtn: 'Escribir por WhatsApp',
       copyEmail: 'Copiar correo',
       copied: 'Correo copiado',
     },
     footer: {
-      rightNote: 'Diseño web, sistemas locales/online e ingeniería de software',
+      leftNote: '© 2026 Ylabs · Estudiantes de Ing. Informática UNEG',
+      rightNote: 'Diseño web, motion graphics, sistemas locales/online e ingeniería',
     },
   },
   en: {
     nav: {
       projects: 'Projects',
-      stack: 'Stack',
+      stack: 'Tech Stack',
       contact: 'Contact',
       availability: 'Available for projects',
     },
     hero: {
-      headline: 'Custom web experiences & software systems.',
-      role: 'Ylabs · Santiago Yemes — Puerto Ordaz, Venezuela',
+      headlineStart: 'Custom web & ',
+      headlineAccent: 'systems in motion.',
+      role: 'Ylabs · Computer Engineering Students (UNEG) — Puerto Ordaz',
       pitch:
-        'I design and engineer fast websites, hybrid offline/online clinical software, sales CRMs, and robotics simulation tools built around real operations — never generic templates.',
-      emailCta: 'Email me',
+        'We design and engineer dynamic websites with fluid motion graphics, hybrid offline/online clinical software, cloud CRMs, and robotics tools built around real operations — never generic templates.',
+      emailCta: 'Email us',
       whatsappCta: 'WhatsApp +58 414-7721323',
-      scrollCta: 'View projects',
+      scrollCta: 'Explore work',
+      metrics: [
+        { value: '04', label: 'Shipped systems' },
+        { value: '60fps', label: 'Fluid motion' },
+        { value: '24/7', label: 'Local + Online' },
+      ],
+      stageNodes: {
+        top: 'Web & Motion',
+        right: 'Local + Cloud',
+        bottom: 'PID Robotics',
+        left: 'CRM & Data',
+        status: 'UNEG · Engineering Studio',
+      },
     },
     stackSection: {
-      title: 'What I work with',
+      title: 'What we build with',
       subtitle:
-        'A focused toolset chosen for speed, maintainability, and reliable execution both on the edge and in local offline environments.',
-      categories: [
-        {
-          id: 'frontend',
-          title: 'Web & Frontend',
-          primary: ['React', 'TypeScript', 'Tailwind CSS', 'Vite'],
-          secondary: ['HTML5 / CSS3', 'Astro', 'Web Motion', 'Mobile-First UI'],
-        },
-        {
-          id: 'systems',
-          title: 'Systems & Data',
-          primary: ['Offline + Online Sync', 'Node.js', 'REST APIs'],
-          secondary: ['Dual-Currency Billing', 'Custom CRMs', 'Excel Automation', 'SQLite / Cloud'],
-        },
-        {
-          id: 'cloud',
-          title: 'Cloud & Edge',
-          primary: ['Cloudflare Workers', 'Cloudflare Pages', 'GitHub'],
-          secondary: ['Domains & DNS', 'WebP Optimization', 'Technical SEO'],
-        },
-        {
-          id: 'engineering',
-          title: 'Engineering & Robotics',
-          primary: ['Arduino / C++', 'PID Control', 'JavaScript'],
-          secondary: ['Sensor Simulation', 'Route Calculation', 'Automation'],
-        },
+        'A focused engineering toolset chosen for fluid motion, instant loading, hybrid offline/online clinical systems, and reliable control software.',
+      badgeCount: '24 tools & disciplines',
+      rows: [
+        [
+          { id: 'react', name: 'React 19', group: 'Frontend', accent: 'blue', icon: 'code' },
+          { id: 'ts', name: 'TypeScript', group: 'Strict types', accent: 'cyan', icon: 'terminal' },
+          { id: 'tailwind', name: 'Tailwind CSS', group: 'UI Systems', accent: 'cyan', icon: 'layers' },
+          { id: 'motion', name: 'Web Motion Graphics', group: '60fps GPU', accent: 'blue', icon: 'sparkles' },
+          { id: 'vite', name: 'Vite', group: 'Fast build', accent: 'amber', icon: 'zap' },
+          { id: 'html5', name: 'HTML5 / CSS3', group: 'Web standards', accent: 'blue', icon: 'globe' },
+          { id: 'responsive', name: 'Mobile-First UI', group: 'Responsive', accent: 'emerald', icon: 'layers' },
+          { id: 'micro', name: 'Micro-interactions', group: 'Tactile UX', accent: 'cyan', icon: 'sparkles' },
+        ],
+        [
+          { id: 'hybrid', name: 'Offline + Online Sync', group: 'Resilient', accent: 'emerald', icon: 'database' },
+          { id: 'node', name: 'Node.js', group: 'Backend', accent: 'emerald', icon: 'terminal' },
+          { id: 'rest', name: 'REST APIs', group: 'Integrations', accent: 'blue', icon: 'globe' },
+          { id: 'billing', name: 'Dual-Currency Billing', group: 'Finance', accent: 'amber', icon: 'zap' },
+          { id: 'crm', name: 'Custom Sales CRMs', group: 'Pipelines', accent: 'blue', icon: 'layers' },
+          { id: 'sqlite', name: 'SQLite & Cloud Sync', group: 'Storage', accent: 'cyan', icon: 'database' },
+          { id: 'excel', name: 'Excel Automation', group: 'Reporting', accent: 'emerald', icon: 'terminal' },
+          { id: 'wa', name: 'WhatsApp Workflows', group: 'Conversion', accent: 'emerald', icon: 'zap' },
+        ],
+        [
+          { id: 'arduino', name: 'Arduino / C++', group: 'Embedded', accent: 'cyan', icon: 'cpu' },
+          { id: 'pid', name: 'PID Control', group: 'Robotics', accent: 'amber', icon: 'cpu' },
+          { id: 'routes', name: 'Route Calculation', group: 'Algorithms', accent: 'blue', icon: 'zap' },
+          { id: 'sensors', name: 'Sensor Simulation', group: 'Telemetry', accent: 'cyan', icon: 'sparkles' },
+          { id: 'js', name: 'JavaScript ES2025', group: 'Runtime', accent: 'amber', icon: 'code' },
+          { id: 'gh', name: 'Git & GitHub Actions', group: 'CI / CD', accent: 'blue', icon: 'terminal' },
+          { id: 'webp', name: 'WebP Optimization', group: 'Performance', accent: 'emerald', icon: 'zap' },
+          { id: 'seo', name: 'Technical SEO', group: 'Core Web Vitals', accent: 'blue', icon: 'globe' },
+        ],
       ],
     },
     projectsSection: {
-      title: 'Shipped projects',
+      title: 'Real projects we have shipped',
       subtitle:
         'Four real-world websites and software systems covering clinical lab operations, artisanal food commerce, lead management, and robotics.',
       items: [
         {
           id: 'lislab',
+          indexLabel: '01',
+          dividerTag: 'CLINICAL BIOANALYSIS',
           tag: 'Ylabs Product · Clinical Bioanalysis',
           title: 'LISLAB — Clinical Laboratory Management System',
           urlBar: 'lislab.local · hybrid offline + online mode',
@@ -349,6 +415,8 @@ export const YLABS_CONTENT: Record<Lang, YlabsCopy> = {
         },
         {
           id: 'rospi',
+          indexLabel: '02',
+          dividerTag: 'CULINARY WEB',
           tag: 'Editorial Web · Artisanal Food Brand',
           title: 'ROSPI Delicias Ahumadas',
           urlBar: 'rospideli.pages.dev',
@@ -380,6 +448,8 @@ export const YLABS_CONTENT: Record<Lang, YlabsCopy> = {
         },
         {
           id: 'leadflow',
+          indexLabel: '03',
+          dividerTag: 'SALES & CRM',
           tag: 'Web App · Sales & CRM',
           title: 'LeadFlow Coach — Leads CRM',
           urlBar: 'leadflow-crm · cloud synced',
@@ -411,24 +481,26 @@ export const YLABS_CONTENT: Record<Lang, YlabsCopy> = {
         },
         {
           id: 'robot-sim',
+          indexLabel: '04',
+          dividerTag: 'ROBOTICS & PID',
           tag: 'Engineering & Robotics · PID',
           title: 'Line-Follower Robot Simulator (PID & Routing)',
           urlBar: 'lfr-pid-sim · custom engineering',
           summary:
-            'Simulation and tuning environment for competitive line-following robots. Built on top of an existing open platform and extended through custom programming to add 6-sensor PID tuning, discontinuous-line crossing, and automated route calculation.',
+            'Simulation and tuning environment for competitive line-following robots. Built on top of an existing open platform and extended through custom programming to add multi-sensor PID tuning, discontinuous-line crossing, and automated route calculation.',
           footnote:
             'Built upon an existing open platform and extended with custom programming. The preview uses a demo PID sketch and prototype chassis to keep real competition specs private.',
           image: './projects/robot-sim.webp',
           imageAlt: 'Line follower robot simulator on oval track with speed controls and route tools',
-          stack: ['Arduino / C++', '6-Sensor PID', 'JavaScript', 'Route Calculation'],
+          stack: ['Arduino / C++', '8-Sensor PID', 'JavaScript', 'Route Calculation'],
           decisions: [
             {
               title: 'Custom engineering over open base',
-              body: 'Extended an existing simulator foundation with custom competition logic, telemetry workflows, and route utilities.',
+              body: 'We extended an existing simulator foundation with custom competition logic, telemetry workflows, and route utilities.',
             },
             {
               title: 'PID & broken-line handling',
-              body: 'Tuned Kp, Ki, and Kd response across 6 sensors with intersection detection and straight-line gap crossing.',
+              body: 'Tuned Kp, Ki, and Kd response across sensor arrays with intersection detection and straight-line gap crossing.',
             },
             {
               title: 'Variable-speed debugging',
@@ -445,14 +517,15 @@ export const YLABS_CONTENT: Record<Lang, YlabsCopy> = {
     closing: {
       title: 'Have a website or system in mind?',
       subtitle:
-        'Send me a quick message with what you want to build and I will reply with a clear, tailored plan.',
+        'Send us a quick message with what you want to build and we will reply with a clear, tailored plan.',
       emailBtn: 'Send email',
       whatsappBtn: 'Message on WhatsApp',
       copyEmail: 'Copy email',
       copied: 'Email copied',
     },
     footer: {
-      rightNote: 'Web design, offline/online systems & custom software',
+      leftNote: '© 2026 Ylabs · Computer Engineering Students (UNEG)',
+      rightNote: 'Web design, motion graphics, offline/online systems & engineering',
     },
   },
 };

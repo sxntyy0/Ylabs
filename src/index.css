@@ -1,28 +1,31 @@
 @import "tailwindcss";
 
 :root {
-  --bg: #07090e;
-  --surface: #0e131d;
-  --surface-2: #131a28;
-  --line: rgba(214, 226, 248, 0.11);
-  --line-strong: rgba(214, 226, 248, 0.22);
+  --bg: #060910;
+  --surface: #0d1320;
+  --surface-2: #121b2d;
+  --line: rgba(203, 220, 252, 0.11);
+  --line-strong: rgba(203, 220, 252, 0.24);
 
-  --ink: #edf2fa;
-  --ink-soft: #9aa8bf;
-  --ink-faint: #66758f;
+  --ink: #eef4ff;
+  --ink-soft: #9aa9c4;
+  --ink-faint: #647593;
 
   --accent: #3b82f6;
   --accent-bright: #60a5fa;
+  --cyan: #38bdf8;
   --accent-deep: rgba(59, 130, 246, 0.14);
-  --accent-halo: rgba(59, 130, 246, 0.24);
-  --signal: #f59e0b;
+  --accent-halo: rgba(59, 130, 246, 0.28);
 
   --font-display: 'Space Grotesk', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
   --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
 
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  /* MOTION.md & Emil Kowalski custom curves */
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-ui: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-back: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
 }
 
 @layer base {
@@ -45,7 +48,7 @@
   }
 
   ::selection {
-    background-color: rgba(59, 130, 246, 0.32);
+    background-color: rgba(59, 130, 246, 0.34);
     color: #ffffff;
   }
 
@@ -53,7 +56,7 @@
   h2,
   h3 {
     font-family: var(--font-display);
-    letter-spacing: -0.025em;
+    letter-spacing: -0.028em;
     text-wrap: balance;
   }
 
@@ -76,85 +79,382 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Subtle engineering blueprint grid fading radially in the hero */
-.hero-grid-bg {
-  background-image:
-    linear-gradient(to right, rgba(214, 226, 248, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(214, 226, 248, 0.045) 1px, transparent 1px);
-  background-size: 44px 44px;
-  mask-image: radial-gradient(ellipse 75% 65% at 50% 25%, black 15%, transparent 80%);
-  -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 25%, black 15%, transparent 80%);
+/* ============================================================
+   1. TOP READING PROGRESS LINE (GPU scaleX only)
+   ============================================================ */
+.scroll-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  z-index: 70;
+  transform-origin: 0% 50%;
+  background: linear-gradient(90deg, #3b82f6 0%, #38bdf8 55%, #818cf8 100%);
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.65);
+  pointer-events: none;
+  will-change: transform;
 }
 
-.hero-spotlight {
-  background: radial-gradient(
-    55% 45% at 50% 10%,
-    rgba(59, 130, 246, 0.16) 0%,
-    rgba(96, 165, 250, 0.05) 45%,
-    transparent 75%
-  );
+/* ============================================================
+   2. HERO AMBIENT CANVAS & DRIFTING MOTION ORBS
+   ============================================================ */
+.hero-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(203, 220, 252, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(203, 220, 252, 0.045) 1px, transparent 1px);
+  background-size: 46px 46px;
+  mask-image: radial-gradient(ellipse 80% 72% at 50% 34%, black 18%, transparent 82%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 72% at 50% 34%, black 18%, transparent 82%);
+}
+
+@keyframes orbDriftA {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(36px, -24px, 0) scale(1.07);
+  }
+}
+
+@keyframes orbDriftB {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-30px, 28px, 0) scale(1.09);
+  }
+}
+
+.hero-orb-a {
+  background: radial-gradient(circle, rgba(59, 130, 246, 0.22) 0%, transparent 68%);
+  animation: orbDriftA 13s ease-in-out infinite;
+  will-change: transform;
+}
+
+.hero-orb-b {
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.16) 0%, transparent 68%);
+  animation: orbDriftB 16s ease-in-out infinite;
+  will-change: transform;
 }
 
 .closing-glow {
   background: radial-gradient(
-    65% 58% at 50% 100%,
-    rgba(59, 130, 246, 0.17) 0%,
-    rgba(59, 130, 246, 0.05) 48%,
+    80% 62% at 50% 100%,
+    rgba(59, 130, 246, 0.18) 0%,
+    rgba(56, 189, 248, 0.06) 46%,
     transparent 76%
   );
 }
 
-/* Tactile press */
-.btn-tactile {
+/* Accent headline gradient with slow subtle shimmer */
+@keyframes textShimmer {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.text-kinetic-gradient {
+  background: linear-gradient(110deg, #60a5fa 0%, #38bdf8 38%, #c7d2fe 62%, #3b82f6 100%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: textShimmer 7s ease-in-out infinite;
+}
+
+/* ============================================================
+   3. MOTION GRAPHICS ORBITAL STAGE (HERO RIGHT)
+   ============================================================ */
+@keyframes orbitSpinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbitSpinReverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes coreFloat {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes packetFlow {
+  from {
+    stroke-dashoffset: 240;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes pulseRing {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.55;
+  }
+  70% {
+    transform: scale(1.24);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.24);
+    opacity: 0;
+  }
+}
+
+.orbit-ring-cw {
+  transform-origin: center;
+  animation: orbitSpinSlow 28s linear infinite;
+}
+
+.orbit-ring-ccw {
+  transform-origin: center;
+  animation: orbitSpinReverse 38s linear infinite;
+}
+
+.core-float {
+  animation: coreFloat 5.2s ease-in-out infinite;
+}
+
+.signal-packet {
+  stroke-dasharray: 28 212;
+  animation: packetFlow 3.4s linear infinite;
+}
+
+.signal-packet-delay {
+  stroke-dasharray: 22 218;
+  animation: packetFlow 4.2s linear infinite;
+  animation-delay: -1.6s;
+}
+
+.core-pulse-ring {
+  transform-origin: center;
+  animation: pulseRing 3.2s var(--ease-expo) infinite;
+}
+
+/* ============================================================
+   4. ANIMATED BUTTONS & TACTILE MICRO-INTERACTIONS
+   ============================================================ */
+.nav-link-kinetic {
+  position: relative;
+}
+
+.nav-link-kinetic::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 1.5px;
+  background: linear-gradient(90deg, #3b82f6, #38bdf8);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 220ms var(--ease-expo);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .nav-link-kinetic:hover::after {
+    transform: scaleX(1);
+  }
+}
+
+/* Sliding Language Switcher Pill */
+.lang-toggle-track {
+  position: relative;
+  display: inline-grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 3px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.lang-toggle-thumb {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  left: 3px;
+  width: calc(50% - 3px);
+  border-radius: 999px;
+  background: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%);
+  box-shadow: 0 0 14px rgba(59, 130, 246, 0.45);
+  transition: transform 320ms var(--ease-back);
+  pointer-events: none;
+}
+
+.lang-toggle-thumb[data-lang='en'] {
+  transform: translateX(100%);
+}
+
+/* Primary Kinetic Button with GPU Sheen Sweep */
+.btn-kinetic-primary {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
   transition:
-    transform 160ms var(--ease-ui),
-    background-color 180ms ease,
-    border-color 180ms ease,
-    color 180ms ease,
-    box-shadow 200ms ease;
+    transform 180ms var(--ease-ui),
+    box-shadow 220ms ease,
+    background-color 180ms ease;
 }
 
-.btn-tactile:active {
-  transform: scale(0.97);
+.btn-kinetic-primary::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.28) 48%,
+    transparent 76%
+  );
+  transform: translateX(-130%) skewX(-18deg);
+  transition: transform 560ms var(--ease-expo);
+  pointer-events: none;
+  z-index: 1;
 }
 
-/* Hero entrance choreography (separate translate from hover transform!) */
-@keyframes riseIn {
+.btn-kinetic-primary:active {
+  transform: scale(0.96);
+}
+
+/* Secondary Kinetic Button */
+.btn-kinetic-secondary {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 180ms var(--ease-ui),
+    border-color 200ms ease,
+    background-color 200ms ease,
+    box-shadow 220ms ease,
+    color 180ms ease;
+}
+
+.btn-kinetic-secondary:active {
+  transform: scale(0.96);
+}
+
+/* Ghost Kinetic Button */
+.btn-kinetic-ghost {
+  transition:
+    transform 180ms var(--ease-ui),
+    color 180ms ease;
+}
+
+.btn-kinetic-ghost:active {
+  transform: scale(0.96);
+}
+
+.btn-icon-nudge {
+  transition: transform 220ms var(--ease-back);
+}
+
+.btn-icon-diag {
+  transition: transform 220ms var(--ease-back);
+}
+
+.btn-icon-down {
+  transition: transform 220ms var(--ease-back);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn-kinetic-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 32px rgba(59, 130, 246, 0.44);
+  }
+
+  .btn-kinetic-primary:hover::before {
+    transform: translateX(130%) skewX(-18deg);
+  }
+
+  .btn-kinetic-primary:hover .btn-icon-nudge {
+    transform: translateX(2px) scale(1.08);
+  }
+
+  .btn-kinetic-secondary:hover {
+    transform: translateY(-2px);
+    border-color: rgba(96, 165, 250, 0.55);
+    background-color: var(--surface-2);
+    box-shadow: 0 10px 28px rgba(56, 189, 248, 0.14);
+  }
+
+  .btn-kinetic-secondary:hover .btn-icon-diag {
+    transform: translate(2.5px, -2.5px);
+  }
+
+  .btn-kinetic-secondary:hover .btn-icon-nudge {
+    transform: scale(1.1);
+  }
+
+  .btn-kinetic-ghost:hover .btn-icon-down {
+    transform: translateY(3px);
+  }
+}
+
+/* ============================================================
+   5. HERO FOCUS-PULL ENTRANCE & SCROLL REVEALS
+   ============================================================ */
+@keyframes focusPullRise {
   from {
     opacity: 0;
-    translate: 0 18px;
-    filter: blur(5px);
+    translate: 0 22px;
+    filter: blur(8px);
   }
   to {
     opacity: 1;
     translate: 0 0;
-    filter: blur(0);
+    filter: blur(0px);
   }
 }
 
 .hero-rise {
-  animation: riseIn 700ms var(--ease-out) both;
+  animation: focusPullRise 740ms var(--ease-expo) both;
 }
 
 .hero-d1 {
-  animation-delay: 80ms;
+  animation-delay: 85ms;
 }
 
 .hero-d2 {
-  animation-delay: 150ms;
+  animation-delay: 165ms;
 }
 
 .hero-d3 {
-  animation-delay: 210ms;
+  animation-delay: 245ms;
 }
 
-/* Scroll reveal using individual CSS translate so hover transform remains instant */
+.hero-d4 {
+  animation-delay: 330ms;
+}
+
+/* Separate CSS translate so hover transform remains instant */
 .reveal-block {
   opacity: 0;
-  translate: 0 22px;
+  translate: 0 26px;
   transition:
-    opacity 540ms var(--ease-out),
-    translate 720ms var(--ease-out);
+    opacity 540ms var(--ease-expo),
+    translate 760ms var(--ease-expo);
 }
 
 .reveal-block[data-visible='true'] {
@@ -162,43 +462,251 @@
   translate: 0 0;
 }
 
-.browser-card {
+/* Clip-path curtain entrance for BrowserFrame showcases */
+.curtain-reveal {
+  opacity: 0;
+  clip-path: inset(10% 0 0 0 round 16px);
+  translate: 0 24px;
   transition:
-    transform 240ms var(--ease-ui),
+    opacity 460ms var(--ease-expo),
+    clip-path 780ms var(--ease-expo),
+    translate 780ms var(--ease-expo);
+}
+
+.curtain-reveal[data-visible='true'] {
+  opacity: 1;
+  clip-path: inset(0 0 0 0 round 16px);
+  translate: 0 0;
+}
+
+/* Staggered decision cards */
+.decision-stagger {
+  opacity: 0;
+  translate: 0 18px;
+  transition:
+    opacity 460ms var(--ease-expo),
+    translate 640ms var(--ease-expo);
+}
+
+.decision-stagger[data-visible='true'] {
+  opacity: 1;
+  translate: 0 0;
+}
+
+/* ============================================================
+   6. 3-ROW KINETIC TECH STACK MARQUEE (ROSPI-INSPIRED MOTION)
+   ============================================================ */
+.tech-marquee-viewport {
+  mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
+}
+
+@keyframes marqueeLeft {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marqueeRight {
+  from {
+    transform: translate3d(-50%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.tech-marquee-track-left {
+  display: flex;
+  width: max-content;
+  animation: marqueeLeft 42s linear infinite;
+  will-change: transform;
+}
+
+.tech-marquee-track-right {
+  display: flex;
+  width: max-content;
+  animation: marqueeRight 46s linear infinite;
+  will-change: transform;
+}
+
+.tech-marquee-viewport:hover .tech-marquee-track-left,
+.tech-marquee-viewport:hover .tech-marquee-track-right {
+  animation-play-state: paused;
+}
+
+.tech-pill {
+  transition:
+    transform 200ms var(--ease-ui),
+    border-color 200ms ease,
+    background-color 200ms ease,
+    box-shadow 220ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tech-pill:hover {
+    transform: translateY(-3px) scale(1.02);
+    border-color: rgba(96, 165, 250, 0.48);
+    background-color: #121c30;
+    box-shadow: 0 12px 28px rgba(59, 130, 246, 0.16);
+  }
+}
+
+/* ============================================================
+   7. ANIMATED PROJECT DIVIDERS (LASER TRACE + TRAVELING COMET)
+   ============================================================ */
+.divider-beam-line {
+  position: relative;
+  height: 1px;
+  overflow: hidden;
+  background: rgba(203, 220, 252, 0.12);
+  transform-origin: center;
+  transform: scaleX(0.15);
+  opacity: 0.2;
+  transition:
+    transform 820ms var(--ease-expo),
+    opacity 540ms var(--ease-expo);
+}
+
+.divider-beam-line[data-visible='true'] {
+  transform: scaleX(1);
+  opacity: 1;
+}
+
+@keyframes cometGlideLeft {
+  0% {
+    transform: translateX(-110%);
+  }
+  100% {
+    transform: translateX(340%);
+  }
+}
+
+@keyframes cometGlideRight {
+  0% {
+    transform: translateX(340%);
+  }
+  100% {
+    transform: translateX(-110%);
+  }
+}
+
+.divider-comet-left::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 34%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, #3b82f6 45%, #7dd3fc 85%, transparent);
+  animation: cometGlideLeft 3.8s var(--ease-in-out) infinite;
+}
+
+.divider-comet-right::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 34%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, #7dd3fc 15%, #3b82f6 55%, transparent);
+  animation: cometGlideRight 3.8s var(--ease-in-out) infinite;
+}
+
+/* ============================================================
+   8. INTERACTIVE BROWSER CARDS & DECISION CARDS
+   ============================================================ */
+.browser-card {
+  position: relative;
+  transition:
+    transform 260ms var(--ease-ui),
     border-color 220ms ease,
     box-shadow 260ms ease;
+  transform-style: preserve-3d;
+}
+
+.decision-card {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 220ms var(--ease-ui),
+    border-color 220ms ease,
+    background-color 220ms ease,
+    box-shadow 220ms ease;
+}
+
+.decision-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #3b82f6, #38bdf8);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 320ms var(--ease-expo);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .browser-card:hover {
-    transform: translateY(-5px);
-    border-color: rgba(96, 165, 250, 0.38);
-    box-shadow: 0 24px 64px rgba(59, 130, 246, 0.14);
-  }
-
-  .stack-card:hover {
-    background-color: var(--surface-2);
-    border-color: rgba(96, 165, 250, 0.3);
+    border-color: rgba(96, 165, 250, 0.42);
+    box-shadow: 0 28px 70px rgba(37, 99, 235, 0.18);
   }
 
   .decision-card:hover {
-    transform: translateY(-2px);
-    border-color: rgba(96, 165, 250, 0.32);
+    transform: translateY(-3px);
+    border-color: rgba(96, 165, 250, 0.36);
     background-color: var(--surface-2);
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.45);
+  }
+
+  .decision-card:hover::before {
+    transform: scaleX(1);
   }
 }
 
+/* ============================================================
+   9. REDUCED MOTION ACCESSIBILITY
+   ============================================================ */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
 
   .hero-rise,
-  .reveal-block {
+  .reveal-block,
+  .curtain-reveal,
+  .decision-stagger {
     animation: none !important;
     opacity: 1 !important;
     translate: 0 0 !important;
     filter: none !important;
+    clip-path: none !important;
     transition: opacity 180ms ease !important;
+  }
+
+  .hero-orb-a,
+  .hero-orb-b,
+  .orbit-ring-cw,
+  .orbit-ring-ccw,
+  .core-float,
+  .signal-packet,
+  .signal-packet-delay,
+  .core-pulse-ring,
+  .text-kinetic-gradient,
+  .tech-marquee-track-left,
+  .tech-marquee-track-right,
+  .divider-comet-left::after,
+  .divider-comet-right::after {
+    animation: none !important;
+  }
+
+  .divider-beam-line {
+    transform: scaleX(1) !important;
+    opacity: 1 !important;
   }
 }
