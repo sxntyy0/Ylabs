@@ -8,7 +8,7 @@ export const YLABS_CONTACT = {
   phoneDisplay: '0414-7721323',
   locationEs: 'Puerto Ordaz, Venezuela',
   locationEn: 'Puerto Ordaz, Venezuela · Remote Worldwide',
-  rospiLiveUrl: 'https://rospideli.ylabs-studio.workers.dev/',
+  rospiLiveUrl: 'https://rospideli.pages.dev/',
 };
 
 export interface EngineeringDecision {
@@ -162,7 +162,7 @@ export const YLABS_CONTENT: Record<Lang, YlabsCopy> = {
           id: 'rospi',
           tag: 'Web Editorial · Comercio & Gastronomía',
           title: 'ROSPI Delicias Ahumadas',
-          urlBar: 'rospi-delicias-ahumadas · catálogo web',
+          urlBar: 'rospideli.pages.dev',
           summary:
             'Sitio web editorial de alto impacto visual para una marca artesanal de ahumados en Puerto Ordaz. Construido para resaltar sus dos cortes estrella con fotografía cuidada, vitrina interactiva 3D al hacer scroll y cierre directo por WhatsApp.',
           image: './projects/rospi-preview.webp',
@@ -351,7 +351,7 @@ export const YLABS_CONTENT: Record<Lang, YlabsCopy> = {
           id: 'rospi',
           tag: 'Editorial Web · Artisanal Food Brand',
           title: 'ROSPI Delicias Ahumadas',
-          urlBar: 'rospi-delicias-ahumadas · web catalog',
+          urlBar: 'rospideli.pages.dev',
           summary:
             'High-craft dark editorial website for an artisanal wood-smoked deli brand. Built to showcase flagship cuts with a scroll-driven 3D turntable stage, horizontal craft gallery, restaurant partner marquee, and instant WhatsApp ordering.',
           image: './projects/rospi-preview.webp',
