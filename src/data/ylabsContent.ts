@@ -8,7 +8,7 @@ export const YLABS_CONTACT = {
   phoneDisplay: '0414-7721323',
   locationEs: 'Puerto Ordaz, Venezuela',
   locationEn: 'Puerto Ordaz, Venezuela · Remote Worldwide',
-  rospiLiveUrl: 'https://rospi-delicias-ahumadas.ylabs-studio.workers.dev/',
+  rospiLiveUrl: 'https://rospideli.ylabs-studio.workers.dev/',
 };
 
 export interface EngineeringDecision {
