@@ -1,0 +1,204 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #07090e;
+  --surface: #0e131d;
+  --surface-2: #131a28;
+  --line: rgba(214, 226, 248, 0.11);
+  --line-strong: rgba(214, 226, 248, 0.22);
+
+  --ink: #edf2fa;
+  --ink-soft: #9aa8bf;
+  --ink-faint: #66758f;
+
+  --accent: #3b82f6;
+  --accent-bright: #60a5fa;
+  --accent-deep: rgba(59, 130, 246, 0.14);
+  --accent-halo: rgba(59, 130, 246, 0.24);
+  --signal: #f59e0b;
+
+  --font-display: 'Space Grotesk', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-ui: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    color-scheme: dark;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--bg);
+    color: var(--ink);
+    overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  ::selection {
+    background-color: rgba(59, 130, 246, 0.32);
+    color: #ffffff;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+
+  button,
+  a {
+    touch-action: manipulation;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-bright);
+    outline-offset: 2px;
+  }
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle engineering blueprint grid fading radially in the hero */
+.hero-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(214, 226, 248, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(214, 226, 248, 0.045) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse 75% 65% at 50% 25%, black 15%, transparent 80%);
+  -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 25%, black 15%, transparent 80%);
+}
+
+.hero-spotlight {
+  background: radial-gradient(
+    55% 45% at 50% 10%,
+    rgba(59, 130, 246, 0.16) 0%,
+    rgba(96, 165, 250, 0.05) 45%,
+    transparent 75%
+  );
+}
+
+.closing-glow {
+  background: radial-gradient(
+    65% 58% at 50% 100%,
+    rgba(59, 130, 246, 0.17) 0%,
+    rgba(59, 130, 246, 0.05) 48%,
+    transparent 76%
+  );
+}
+
+/* Tactile press */
+.btn-tactile {
+  transition:
+    transform 160ms var(--ease-ui),
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease,
+    box-shadow 200ms ease;
+}
+
+.btn-tactile:active {
+  transform: scale(0.97);
+}
+
+/* Hero entrance choreography (separate translate from hover transform!) */
+@keyframes riseIn {
+  from {
+    opacity: 0;
+    translate: 0 18px;
+    filter: blur(5px);
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+    filter: blur(0);
+  }
+}
+
+.hero-rise {
+  animation: riseIn 700ms var(--ease-out) both;
+}
+
+.hero-d1 {
+  animation-delay: 80ms;
+}
+
+.hero-d2 {
+  animation-delay: 150ms;
+}
+
+.hero-d3 {
+  animation-delay: 210ms;
+}
+
+/* Scroll reveal using individual CSS translate so hover transform remains instant */
+.reveal-block {
+  opacity: 0;
+  translate: 0 22px;
+  transition:
+    opacity 540ms var(--ease-out),
+    translate 720ms var(--ease-out);
+}
+
+.reveal-block[data-visible='true'] {
+  opacity: 1;
+  translate: 0 0;
+}
+
+.browser-card {
+  transition:
+    transform 240ms var(--ease-ui),
+    border-color 220ms ease,
+    box-shadow 260ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .browser-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(96, 165, 250, 0.38);
+    box-shadow: 0 24px 64px rgba(59, 130, 246, 0.14);
+  }
+
+  .stack-card:hover {
+    background-color: var(--surface-2);
+    border-color: rgba(96, 165, 250, 0.3);
+  }
+
+  .decision-card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(96, 165, 250, 0.32);
+    background-color: var(--surface-2);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .hero-rise,
+  .reveal-block {
+    animation: none !important;
+    opacity: 1 !important;
+    translate: 0 0 !important;
+    filter: none !important;
+    transition: opacity 180ms ease !important;
+  }
+}
